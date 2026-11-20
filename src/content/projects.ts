@@ -283,6 +283,7 @@ export const projects: Project[] = [
     hue: 350,
     featured: true,
     image: "/work/tyroler-home.jpg",
+    heroMockup: "/work/tyroler-mockup.png",
     link: "https://tyroler.co.il/",
     overview: "A multilingual WooCommerce storefront, custom-built from navbar to cart.",
     service: "WordPress, WooCommerce",
