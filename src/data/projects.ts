@@ -9,47 +9,7 @@
  * Every project has a real cover image. 100x Brokerage has no live link (its domain no
  * longer resolves).
  */
-export type Project = {
-  slug: string;
-  title: string;
-  client: string;
-  category: string;
-  summary: string;
-  year: number;
-  /** hue offset for the monogram fallback card */
-  hue: number;
-  featured?: boolean;
-  /** real cover screenshot under /public (falls back to a monogram card) */
-  image?: string;
-  /** detail-page prose, one paragraph per entry */
-  body?: string[];
-  /** live URL */
-  link?: string;
-  /** detail page: big Overview heading */
-  overview?: string;
-  /** detail page: "Service" meta value (defaults to category) */
-  service?: string;
-  /** detail page: the challenge paragraph */
-  challenge?: string;
-  /** detail page: the approach paragraph */
-  approach?: string;
-  /** detail page: outcome stat cards (use real, verifiable figures only) */
-  results?: { value: string; label: string }[];
-  /** detail page: extra screenshots shown as thumbnails */
-  gallery?: string[];
-  /** detail page: the large image beside the challenge/approach block */
-  caseImage?: string;
-  /** detail page: caption overlaid on the case image */
-  caseCaption?: string;
-  /** detail page hero: a transparent device-mockup PNG (replaces the framed screenshot) */
-  heroMockup?: string;
-  /** home featured card: the client’s own short brand tagline */
-  tagline?: string;
-  /** home featured card: location / “since” line */
-  location?: string;
-  /** detail page: technologies used, rendered as brand-logo chips */
-  tech?: string[];
-};
+import type { Project } from "@/lib/domain/project";
 
 export const projects: Project[] = [
   {
@@ -61,7 +21,6 @@ export const projects: Project[] = [
     summary:
       "A fine-jewelry storefront replatformed from a hash-routed legacy site into statically-generated, fully crawlable Next.js routes built for SEO.",
     year: 2026,
-    hue: 45,
     featured: true,
     image: "/work/davidas-home.jpg",
     link: "https://davidas.com",
@@ -91,7 +50,6 @@ export const projects: Project[] = [
     summary:
       "One-click upsell pages with video sales letters and a first-month-free membership that converts to a paid subscription automatically.",
     year: 2026,
-    hue: 340,
     featured: true,
     image: "/work/vshred-home.jpg",
     link: "https://vshrednutrition.com/pages/vshred-university-upsell",
@@ -118,7 +76,6 @@ export const projects: Project[] = [
     summary:
       "An AI pipeline that turns install videos into written guides, plus a suite of Shopify integrations that automate inventory, shipping and fulfillment.",
     year: 2026,
-    hue: 15,
     featured: true,
     image: "/work/turnoffroad-home.jpg",
     link: "https://turnoffroad.com",
@@ -145,7 +102,6 @@ export const projects: Project[] = [
     summary:
       "A curated marketplace of Australian food & wine experiences on WordPress + WooCommerce, with real-time Rezdy bookings and an AI concierge chatbot.",
     year: 2026,
-    hue: 30,
     featured: true,
     image: "/work/taste-adelaide.jpg",
     link: "https://tastemarketplace.com.au",
@@ -171,7 +127,6 @@ export const projects: Project[] = [
     summary:
       "A free cost calculator redesigned into a guided four-step flow with a sticky estimate panel — shipped as a WordPress/Divi plugin, calculations untouched.",
     year: 2026,
-    hue: 220,
     featured: true,
     image: "/work/agedcare-calculator.jpg",
     link: "https://agedcare.solutions/free-aged-care-calculator/",
@@ -197,7 +152,6 @@ export const projects: Project[] = [
     summary:
       "A hand-built multi-level mega menu and a Gorgias-integrated post-purchase support flow, staged and shipped SEO-safe on a live Shopify store.",
     year: 2026,
-    hue: 210,
     featured: true,
     image: "/work/drt-home.jpg",
     link: "https://drtmotorsports.com/",
@@ -223,7 +177,6 @@ export const projects: Project[] = [
     summary:
       "Custom storefront features for a candle brand — a tiered-shipping announcement bar, sale pricing with strike-through compare-at prices, and an upsell-driven cart built to lift average order value.",
     year: 2026,
-    hue: 25,
     featured: true,
     image: "/work/factorycandle-home.jpg",
     heroMockup: "/work/factorycandle-mockup.png",
@@ -251,7 +204,6 @@ export const projects: Project[] = [
     summary:
       "An informative, responsive website for an IB international school in Pune — academic programmes from Foundation to Diploma, admissions, campus life and student activities, with ERP login and WhatsApp enquiry integration.",
     year: 2026,
-    hue: 150,
     featured: true,
     image: "/work/bliss-home.jpg",
     heroMockup: "/work/bliss-mockup.png",
@@ -280,7 +232,6 @@ export const projects: Project[] = [
     summary:
       "A fully multilingual (Hebrew / RTL) WooCommerce store — custom mega navbar and submenus, a bespoke mini-cart, promotional banners, a redesigned single-product page and polished Services and About pages, responsive across every device.",
     year: 2025,
-    hue: 350,
     featured: true,
     image: "/work/tyroler-home.jpg",
     link: "https://tyroler.co.il/",
@@ -307,7 +258,6 @@ export const projects: Project[] = [
     summary:
       "Five new responsive service pages on a core PHP site — HTML/CSS/Bootstrap/JS with custom PHP forms, international phone input and email lead capture.",
     year: 2025,
-    hue: 40,
     featured: true,
     image: "/work/creatiosoft-poker.jpg",
     heroMockup: "/work/creatiosoft-mockup.png",
@@ -338,7 +288,6 @@ export const projects: Project[] = [
     summary:
       "A published WordPress plugin that drops an AI chatbot onto any site — validate an API key in the admin, and it injects the chatbot script and UI automatically.",
     year: 2024,
-    hue: 265,
     featured: true,
     image: "/work/ai-chat-assist.png",
     heroMockup: "/work/aichat-mockup.png",
@@ -364,7 +313,6 @@ export const projects: Project[] = [
     summary:
       "New pages, treatment landing pages and blog posts for a doctor-led aesthetic clinic in Kuala Lumpur — built and maintained on WordPress.",
     year: 2026,
-    hue: 155,
     featured: true,
     image: "/work/nexus-home.jpg",
     heroMockup: "/work/nexus-mockup.png",
@@ -390,7 +338,6 @@ export const projects: Project[] = [
     summary:
       "Designed and built the complete website for a Malaysian commercial-laundry supplier — equipment catalogue, setup and consultancy services, and a growth-focused content structure.",
     year: 2026,
-    hue: 265,
     featured: true,
     image: "/work/launch-home.jpg",
     heroMockup: "/work/launch-mockup.png",
@@ -416,7 +363,6 @@ export const projects: Project[] = [
     summary:
       "A full-stack Laravel trading website — deposits and withdrawals, real-time trading across crypto, indices, stocks, futures and forex, and an automated trading bot, all driven by API integration.",
     year: 2024,
-    hue: 205,
     featured: true,
     image: "/work/100x-brokerage.png",
     heroMockup: "/work/100x-mockup.png",
@@ -440,7 +386,6 @@ export const projects: Project[] = [
     summary:
       "Front-end customisation, backend integrations and e-commerce optimisation for a bodyboarding superstore — including a product-finder quiz, size charts and a rewards program.",
     year: 2024,
-    hue: 190,
     featured: true,
     image: "/work/ebodyboarding.png",
     heroMockup: "/work/ebody-mockup.png",
@@ -466,7 +411,6 @@ export const projects: Project[] = [
     summary:
       "A streaming-style platform frontend built from Lovable designs — multiple pages, reusable components, API integration and responsive, production-ready UI.",
     year: 2026,
-    hue: 155,
     image: "/work/klnk-home.jpg",
     heroMockup: "/work/klnk-mockup.png",
     link: "https://klnk.tv/",
@@ -491,7 +435,6 @@ export const projects: Project[] = [
     summary:
       "Frontend for a tour-publishing platform — dashboard UI, booking flows, animations and multiple social-media/API integrations across DMO, Operator and Traveller workflows.",
     year: 2026,
-    hue: 5,
     image: "/work/tourpublish-home.jpg",
     heroMockup: "/work/tourpublish-mockup.png",
     link: "https://app.tourpublish.com/",
@@ -516,7 +459,6 @@ export const projects: Project[] = [
     summary:
       "A corporate website built from scratch with multilingual support, an SEO-focused structure and full mobile responsiveness.",
     year: 2026,
-    hue: 210,
     image: "/work/venovox-home.jpg",
     heroMockup: "/work/venovox-mockup.png",
     link: "https://venovox.com/",
@@ -541,7 +483,6 @@ export const projects: Project[] = [
     summary:
       "A complete website built from scratch for a Malaysian flooring & furnishings brand — SEO-focused pages, fully responsive across every device.",
     year: 2026,
-    hue: 32,
     image: "/work/furnishings-home.jpg",
     heroMockup: "/work/furnishings-mockup.png",
     link: "https://furnishings.com.my/",
@@ -566,7 +507,6 @@ export const projects: Project[] = [
     summary:
       "New product-focused pages with the required API integrations wired into the frontend, plus responsive layouts and UI improvements.",
     year: 2026,
-    hue: 135,
     image: "/work/pistil-home.jpg",
     heroMockup: "/work/pistil-mockup.png",
     link: "https://pistil.io/",
@@ -591,7 +531,6 @@ export const projects: Project[] = [
     summary:
       "New pages and sections for a media agency’s site, with meta/SEO optimisation, a cleaner structure and improved responsiveness.",
     year: 2026,
-    hue: 22,
     image: "/work/daiki-home.jpg",
     heroMockup: "/work/daiki-mockup.png",
     link: "https://www.daikimedia.com/",
@@ -616,7 +555,6 @@ export const projects: Project[] = [
     summary:
       "A UI/UX refresh across a ticketing site — redesigned pages, improved frontend layout and better responsiveness across screen sizes.",
     year: 2026,
-    hue: 48,
     image: "/work/gulf-home.jpg",
     heroMockup: "/work/gulf-mockup.png",
     link: "https://gulfticket.com/",
@@ -641,7 +579,6 @@ export const projects: Project[] = [
     summary:
       "A travel website built to spec — main pages and frontend UI, a fixed and working contact form, and responsive behaviour across devices.",
     year: 2026,
-    hue: 190,
     image: "/work/shaanvi-home.jpg",
     heroMockup: "/work/shaanvi-mockup.png",
     link: "https://shaanvitours.com/",
@@ -666,7 +603,6 @@ export const projects: Project[] = [
     summary:
       "Built the Silent Aces site from the ground up — a WordPress and core-PHP build for a US online-poker platform, with the blog running on WordPress.",
     year: 2026,
-    hue: 205,
     featured: true,
     image: "/work/silent-home.jpg",
     heroMockup: "/work/silent-mockup.png",
@@ -692,7 +628,6 @@ export const projects: Project[] = [
     summary:
       "A two-application business-lending platform — an applicant funnel and a document-and-underwriting engine — that carries a business owner from first click to lender submission automatically.",
     year: 2026,
-    hue: 210,
     featured: true,
     image: "/work/gretrix-home.jpg",
     heroMockup: "/work/gretrix-mockup.png",
@@ -720,7 +655,6 @@ export const projects: Project[] = [
     summary:
       "An event prop-hire store rebuilt on WooCommerce and integrated live with a rental management system for real-time availability, quotes and bookings — plus bot-driven downtime fixed.",
     year: 2026,
-    hue: 25,
     featured: true,
     image: "/work/sydney-home.jpg",
     heroMockup: "/work/sydney-mockup.png",

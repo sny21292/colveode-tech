@@ -1,18 +1,4 @@
-export type Service = {
-  slug: string;
-  title: string;
-  short: string;
-  /** search-result title (the site name is appended); keep under ~50 characters */
-  seoTitle: string;
-  /** search-result description; aim for 140–160 characters */
-  seoDescription: string;
-  lead: string;
-  body: string[];
-  capabilities: string[];
-  stack: string[];
-  /** hue offset applied to the brand gradient for this service’s visual */
-  hue: number;
-};
+import type { Service } from "@/lib/domain/service";
 
 export const services: Service[] = [
   {
@@ -38,7 +24,6 @@ export const services: Service[] = [
       "Ongoing maintenance and support",
     ],
     stack: ["Next.js", "React", "Node.js", "TypeScript", "Tailwind CSS", "Laravel", "PHP", "WordPress", "PostgreSQL", "MySQL", "Vercel"],
-    hue: 0,
   },
   {
     slug: "e-commerce-solutions",
@@ -63,7 +48,6 @@ export const services: Service[] = [
       "Product SEO and structured data",
     ],
     stack: ["Shopify", "WooCommerce", "BigCommerce", "Magento", "Stripe", "PayPal", "Razorpay", "Mailchimp", "Algolia", "Square"],
-    hue: 14,
   },
   {
     slug: "blockchain-development",
@@ -88,7 +72,6 @@ export const services: Service[] = [
       "Integration with existing systems and ERPs",
     ],
     stack: ["Ethereum", "Solidity", "Solana", "Hyperledger", "Web3.js", "Chainlink", "IPFS", "Rust"],
-    hue: -18,
   },
   {
     slug: "custom-software-development",
@@ -113,7 +96,6 @@ export const services: Service[] = [
       "Long-term support and iteration",
     ],
     stack: ["Node.js", "TypeScript", "Laravel", "Python", "PostgreSQL", "MongoDB", "Redis", "React", "AWS", "Docker", "Kubernetes"],
-    hue: 28,
   },
   {
     slug: "seo-services",
@@ -138,7 +120,6 @@ export const services: Service[] = [
       "Organic performance reporting and ongoing optimisation",
     ],
     stack: ["Search Console", "Analytics", "Google Tag Manager", "Ahrefs", "Semrush", "Lighthouse", "Cloudflare", "Schema.org", "Core Web Vitals"],
-    hue: 8,
   },
   {
     slug: "software-integrations-consulting",
@@ -163,7 +144,6 @@ export const services: Service[] = [
       "Team training and handover",
     ],
     stack: ["REST", "GraphQL", "Zapier", "AWS", "Stripe", "Salesforce", "HubSpot", "Airtable", "Firebase", "Supabase"],
-    hue: -8,
   },
 ];
 
