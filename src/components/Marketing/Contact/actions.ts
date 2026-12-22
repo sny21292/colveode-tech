@@ -36,7 +36,7 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   if (!apiKey) {
     // No email configured: still a success if the enquiry landed in the database.
     if (saved) return { status: "success" };
-    console.warn("[contact] RESEND_API_KEY and Supabase both missing; enquiry not captured", { name, email });
+    console.warn("[contact] RESEND_API_KEY and Supabase both missing; enquiry not captured");
     return {
       status: "error",
       values,
