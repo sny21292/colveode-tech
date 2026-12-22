@@ -21,10 +21,7 @@ export function Service({ service: s }: { service: ServiceData }) {
   const others = services.filter((o) => o.slug !== s.slug).slice(0, 3);
   // lower-case the first letter for mid-sentence use, but leave acronyms such as AI and SEO alone
   const name = s.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
-  const approach = s.capabilities.slice(0, 3).map((title, i) => ({ title, text: s.body[i] ?? "" }));
-  // Show the capabilities the approach section doesn’t already cover, so the two don’t repeat.
-  const buildCards = s.capabilities.length > 3 ? s.capabilities.slice(3) : s.capabilities.slice(0, 3);
-  const work = projects.filter((p) => p.featured && p.image).slice(0, 2);
+  const work = projects.filter((p) => s.work.includes(p.slug));
 
   return (
     <>
@@ -42,8 +39,8 @@ export function Service({ service: s }: { service: ServiceData }) {
         <div className="wrap">
           <SectionHead label="What we build" title="Digital experiences designed to perform.">
             <p className="text-lede max-w-[46ch] text-muted-foreground">
-              We don’t just build {name} — we create fast, secure and scalable products that help you
-              attract users, generate leads and grow your business.
+              Fast, secure and scalable work that helps you attract users, generate leads and grow
+              your business.
             </p>
           </SectionHead>
           <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
@@ -64,7 +61,7 @@ export function Service({ service: s }: { service: ServiceData }) {
             How we approach {name}
           </h2>
           <ol className="lg:col-span-6 lg:col-start-7">
-            {approach.map((a, i) => (
+            {s.body.map((a, i) => (
               <li key={a.title} className="border-t last:border-b">
                 <Reveal amount={0.3} className="grid gap-x-8 gap-y-3 py-9 sm:grid-cols-[3rem_1fr] lg:py-14">
                   <span className="text-fine text-muted-foreground sm:pt-1.5">{String(i + 1).padStart(2, "0")}</span>
@@ -86,7 +83,7 @@ export function Service({ service: s }: { service: ServiceData }) {
             <WordReveal text="What we can build" inView />
           </h2>
           <ul className="mt-10 border-b md:mt-12">
-            {buildCards.map((c) => (
+            {s.capabilities.map((c) => (
               <li key={c} className="border-t">
                 <Reveal amount={0.3} className="grid gap-x-8 gap-y-3 py-8 md:grid-cols-12 md:items-baseline md:py-10">
                   <h3 className="text-title md:col-span-6">{c}</h3>

@@ -11,9 +11,9 @@ export const services: Service[] = [
     lead:
       "From marketing sites to full web applications, we build on modern frameworks so your site loads fast, ranks well and grows with you.",
     body: [
-      "We use React, Next.js and Node.js to build sites that are quick to load and simple to maintain. Performance is part of the build, not a fix afterwards, so pages stay fast as content grows.",
-      "Search visibility is designed in from the start: clean structure, sensible URLs, meta and schema markup, and fast load times that search engines reward.",
-      "Once live, we keep things running with backups, security monitoring and performance checks, so you can focus on your business instead of the technical side.",
+      { title: "Built on modern frameworks", text: "We use React, Next.js and Node.js to build sites that are quick to load and simple to maintain. Performance is part of the build, not a fix afterwards, so pages stay fast as content grows." },
+      { title: "Search visibility from the start", text: "Search visibility is designed in from the start: clean structure, sensible URLs, meta and schema markup, and fast load times that search engines reward." },
+      { title: "Looked after once it’s live", text: "Once live, we keep things running with backups, security monitoring and performance checks, so you can focus on your business instead of the technical side." },
     ],
     capabilities: [
       "Marketing and corporate websites",
@@ -24,6 +24,7 @@ export const services: Service[] = [
       "Ongoing maintenance and support",
     ],
     stack: ["Next.js", "React", "Node.js", "TypeScript", "Tailwind CSS", "Laravel", "PHP", "WordPress", "PostgreSQL", "MySQL", "Vercel"],
+    work: ["davidas-jewelry-replatform", "gretrix-lending-platform"],
   },
   {
     slug: "e-commerce-solutions",
@@ -35,9 +36,9 @@ export const services: Service[] = [
     lead:
       "We build stores on Shopify, BigCommerce and WooCommerce, or from scratch when your catalogue or checkout needs something the platforms can’t do.",
     body: [
-      "Your store is the core of your online business. We design storefronts that look right for your brand and make it easy for a visitor to become a customer, on any screen size.",
-      "Payments go through trusted providers like Stripe and PayPal, configured to industry standards so customer data stays safe and checkout stays smooth.",
-      "As you add products, markets or payment methods, the store keeps up. We build with growth in mind so you’re never rebuilding from zero.",
+      { title: "Storefronts that fit your brand", text: "Your store is the core of your online business. We design storefronts that look right for your brand and make it easy for a visitor to become a customer, on any screen size." },
+      { title: "Payments customers can trust", text: "Payments go through trusted providers like Stripe and PayPal, configured to industry standards so customer data stays safe and checkout stays smooth." },
+      { title: "Room to grow", text: "As you add products, markets or payment methods, the store keeps up. We build with growth in mind so you’re never rebuilding from zero." },
     ],
     capabilities: [
       "Shopify, BigCommerce and WooCommerce stores",
@@ -48,6 +49,7 @@ export const services: Service[] = [
       "Product SEO and structured data",
     ],
     stack: ["Shopify", "WooCommerce", "BigCommerce", "Magento", "Stripe", "PayPal", "Razorpay", "Mailchimp", "Algolia", "Square"],
+    work: ["vshred-shopify-upsells", "drt-motorsports-storefront"],
   },
   {
     slug: "blockchain-development",
@@ -59,9 +61,9 @@ export const services: Service[] = [
     lead:
       "We help businesses use blockchain where it genuinely helps: transparent records, automated agreements and secure, decentralised applications.",
     body: [
-      "It starts with strategy. We work out whether a private, permissioned or public chain fits your goals, then design a roadmap before writing a line of code.",
-      "We build on Ethereum, Solana, Polkadot and Hyperledger, writing smart contracts in Solidity and decentralised apps that people can actually use.",
-      "Security is not an afterthought. Every contract and dApp goes through code review and audit, and we keep monitoring nodes and contracts after launch.",
+      { title: "Strategy before code", text: "It starts with strategy. We work out whether a private, permissioned or public chain fits your goals, then design a roadmap before writing a line of code." },
+      { title: "Contracts and apps people can use", text: "We build on Ethereum, Solana, Polkadot and Hyperledger, writing smart contracts in Solidity and decentralised apps that people can actually use." },
+      { title: "Security at every step", text: "Security is not an afterthought. Every contract and dApp goes through code review and audit, and we keep monitoring nodes and contracts after launch." },
     ],
     capabilities: [
       "Blockchain consulting and roadmaps",
@@ -72,6 +74,7 @@ export const services: Service[] = [
       "Integration with existing systems and ERPs",
     ],
     stack: ["Ethereum", "Solidity", "Solana", "Hyperledger", "Web3.js", "Chainlink", "IPFS", "Rust"],
+    work: [],
   },
   {
     slug: "custom-software-development",
@@ -83,9 +86,9 @@ export const services: Service[] = [
     lead:
       "When off-the-shelf tools stop fitting, we design and build software around your real processes, from internal tools to full enterprise platforms.",
     body: [
-      "We start by understanding the work your team does every day, then design software that removes the friction instead of adding a new layer of it.",
-      "Applications are built to integrate with what you already run, whether that’s a database, a payment system or an existing ERP, so nothing lives in a silo.",
-      "Scalable architecture means the system handles today’s load and tomorrow’s without a rewrite, and you keep ownership of the code.",
+      { title: "Designed around your team’s work", text: "We start by understanding the work your team does every day, then design software that removes the friction instead of adding a new layer of it." },
+      { title: "Connected to what you already run", text: "Applications are built to integrate with what you already run, whether that’s a database, a payment system or an existing ERP, so nothing lives in a silo." },
+      { title: "Built to scale, and yours to keep", text: "Scalable architecture means the system handles today’s load and tomorrow’s without a rewrite, and you keep ownership of the code." },
     ],
     capabilities: [
       "Internal tools and dashboards",
@@ -96,6 +99,7 @@ export const services: Service[] = [
       "Long-term support and iteration",
     ],
     stack: ["Node.js", "TypeScript", "Laravel", "Python", "PostgreSQL", "MongoDB", "Redis", "React", "AWS", "Docker", "Kubernetes"],
+    work: ["gretrix-lending-platform", "100x-brokerage-trading-platform"],
   },
   {
     slug: "ai-integration",
@@ -107,9 +111,9 @@ export const services: Service[] = [
     lead:
       "We add AI where it saves real time: assistants that answer customers, pipelines that turn raw material into finished content, and automation that takes manual work off your team.",
     body: [
-      "We start with the task, not the model. Most useful AI work is narrow: answering the same customer questions, drafting content from material you already have, or sorting and routing what comes in. We pick the one that pays back first.",
-      "We’ve built an AI concierge for a food and wine marketplace, a WordPress chatbot plugin, and a pipeline that turns install videos into written guides for an off-road parts retailer. Each one sits inside the site or store the business already runs.",
-      "AI output is checked before it matters. We add review steps, logging and clear fallbacks, so a wrong answer is caught by a person rather than a customer, and you can see what the system did and why.",
+      { title: "The task first, then the model", text: "We start with the task, not the model. Most useful AI work is narrow: answering the same customer questions, drafting content from material you already have, or sorting and routing what comes in. We pick the one that pays back first." },
+      { title: "Inside the tools you already use", text: "We’ve built an AI concierge for a food and wine marketplace, a WordPress chatbot plugin, and a pipeline that turns install videos into written guides for an off-road parts retailer. Each one sits inside the site or store the business already runs." },
+      { title: "Checked before it matters", text: "AI output is checked before it matters. We add review steps, logging and clear fallbacks, so a wrong answer is caught by a person rather than a customer, and you can see what the system did and why." },
     ],
     capabilities: [
       "AI chatbots and assistants for websites and stores",
@@ -120,6 +124,7 @@ export const services: Service[] = [
       "Review steps, logging and cost monitoring",
     ],
     stack: ["Python", "Node.js", "TypeScript", "Shopify", "WordPress", "Zapier", "PostgreSQL"],
+    work: ["turnoffroad-ai-automation", "taste-marketplace"],
     image: "/work/turnoffroad-mockup.png",
   },
   {
@@ -132,9 +137,9 @@ export const services: Service[] = [
     lead:
       "Build a stronger organic presence with practical technical, on-page and local SEO. We help businesses target relevant searches, improve their website experience and turn organic visits into meaningful enquiries.",
     body: [
-      "We begin with keyword research, search-intent analysis and a review of your competitors. This gives us a clear plan for the pages and topics most relevant to your services, audience and business goals.",
-      "Our technical and on-page SEO work can address crawlability, site structure, page titles, headings, internal links, structured data and mobile performance. We prioritise improvements that make your pages clearer and easier for people and search engines to use.",
-      "For businesses serving Mandi, Himachal Pradesh or wider markets, we shape local and location-focused content around the areas you actually serve. Ongoing reporting tracks organic visibility, traffic and enquiries, helping guide the next improvements.",
+      { title: "Research and a clear plan", text: "We begin with keyword research, search-intent analysis and a review of your competitors. This gives us a clear plan for the pages and topics most relevant to your services, audience and business goals." },
+      { title: "Technical and on-page work", text: "Our technical and on-page SEO work can address crawlability, site structure, page titles, headings, internal links, structured data and mobile performance. We prioritise improvements that make your pages clearer and easier for people and search engines to use." },
+      { title: "Local content and reporting", text: "For businesses serving Mandi, Himachal Pradesh or wider markets, we shape local and location-focused content around the areas you actually serve. Ongoing reporting tracks organic visibility, traffic and enquiries, helping guide the next improvements." },
     ],
     capabilities: [
       "Keyword research, search intent and competitor analysis",
@@ -145,6 +150,7 @@ export const services: Service[] = [
       "Organic performance reporting and ongoing optimisation",
     ],
     stack: ["Search Console", "Analytics", "Google Tag Manager", "Ahrefs", "Semrush", "Lighthouse", "Cloudflare", "Schema.org", "Core Web Vitals"],
+    work: ["davidas-jewelry-replatform", "daiki-media"],
   },
   {
     slug: "software-integrations-consulting",
@@ -156,9 +162,9 @@ export const services: Service[] = [
     lead:
       "We help you pick the right tools, connect them to what you already have and roll them out without disrupting the business.",
     body: [
-      "Most companies run a patchwork of systems that don’t talk to each other. We map the data flows, then build the integrations that turn manual re-entry into automation.",
-      "When you’re choosing new technology, we give you an honest recommendation based on your team, budget and roadmap, not on what’s fashionable.",
-      "Rollouts are staged and reversible. Your team keeps working while the new system comes online alongside the old one.",
+      { title: "Systems that talk to each other", text: "Most companies run a patchwork of systems that don’t talk to each other. We map the data flows, then build the integrations that turn manual re-entry into automation." },
+      { title: "Honest technology advice", text: "When you’re choosing new technology, we give you an honest recommendation based on your team, budget and roadmap, not on what’s fashionable." },
+      { title: "Staged, reversible rollouts", text: "Rollouts are staged and reversible. Your team keeps working while the new system comes online alongside the old one." },
     ],
     capabilities: [
       "Technology selection and roadmaps",
@@ -169,6 +175,7 @@ export const services: Service[] = [
       "Team training and handover",
     ],
     stack: ["REST", "GraphQL", "Zapier", "AWS", "Stripe", "Salesforce", "HubSpot", "Airtable", "Firebase", "Supabase"],
+    work: ["sydney-props-rental-integration", "turnoffroad-ai-automation"],
   },
 ];
 
