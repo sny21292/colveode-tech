@@ -61,7 +61,9 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="text-copy overflow-hidden data-open:animate-accordion-down data-closed:animate-accordion-up"
+      // closed answers stay in the HTML, so readers that don’t run scripts still get them
+      forceMount
+      className="text-copy overflow-hidden data-open:animate-accordion-down data-closed:invisible data-closed:h-0 data-closed:animate-accordion-up"
       {...props}
     >
       <div

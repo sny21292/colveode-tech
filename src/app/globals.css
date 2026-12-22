@@ -264,6 +264,18 @@ main section:is(.on-lava, .on-tint, .on-ink) {
 @utility marquee-track {
   animation: marquee var(--marquee, 40s) linear infinite;
 }
+/* an entrance that plays without scripts, for text above the fold (it is in the first paint) */
+@utility rise {
+  animation: rise 1s var(--ease-soft) backwards;
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
+/* a closing answer stays visible until it has finished closing */
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); visibility: visible; }
+  to { height: 0; visibility: visible; }
+}
 @keyframes typing {
   from { max-width: 0; }
   to { max-width: 100%; }
@@ -292,6 +304,7 @@ main section:is(.on-lava, .on-tint, .on-ink) {
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   /* Everything `motion` animates. CSS, not a JS branch: React keeps the server’s inline styles on hydration. */
+  .rise { animation: none !important; }
   .motion-still { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 

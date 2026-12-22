@@ -56,6 +56,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${body.variable} ${mono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        {/* without scripts nothing would lift the hidden starting styles `motion` renders */}
+        <noscript>
+          <style>{".motion-still{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
+        </noscript>
         <JsonLd data={organizationJsonLd} />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />

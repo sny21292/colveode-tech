@@ -6,7 +6,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Marquee } from "@/components/Shared/marquee";
-import { Reveal } from "@/components/Shared/reveal";
 import { Button } from "@/components/ui/button";
 import { featuredProjects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -147,15 +146,10 @@ export function Hero() {
       <CodeGround />
 
       <motion.div style={{ opacity: fade }} className="motion-still wrap text-center">
-        <motion.h1
-          className="motion-still text-display"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <h1 className="rise text-display">
           <span className="block">You bring the idea.</span> We build the software,{" "}
           <span className="text-spot">beautifully.</span>
-        </motion.h1>
+        </h1>
       </motion.div>
 
       <div className="flex flex-1 items-center justify-center py-6 md:py-6">
@@ -196,13 +190,13 @@ export function Hero() {
       </div>
 
       <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pb-6">
-        <Reveal amount={0} delay={0.5}>
+        <div className="rise [animation-delay:0.15s]">
           <p className="text-lede max-w-[34ch]">
             Websites, Shopify and WooCommerce stores, blockchain and custom software.{" "}
             <span className="text-muted-foreground">From Mandi, India, for clients everywhere.</span>
           </p>
-        </Reveal>
-        <Reveal amount={0} delay={0.6} className="flex flex-wrap gap-2">
+        </div>
+        <div className="rise flex flex-wrap gap-2 [animation-delay:0.25s]">
           <Button asChild size="lg">
             <Link href="/contact">
               Start a project <ArrowUpRight />
@@ -213,7 +207,7 @@ export function Hero() {
               See the work <ArrowRight />
             </Link>
           </Button>
-        </Reveal>
+        </div>
       </div>
 
       {/* who we’ve built for: a fixed label, then each client as a numbered cell (text only: the pictures are in the logo above) */}
