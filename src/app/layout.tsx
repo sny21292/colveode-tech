@@ -1,16 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { site } from "@/content/site";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { JsonLd } from "@/components/json-ld";
-import { Analytics } from "@/components/analytics";
+import { site } from "@/data/site";
+import { organizationJsonLd } from "@/lib/seo/json-ld";
+import { SmoothScroll } from "@/components/Layout/Marketing/smooth-scroll";
+import { JsonLd } from "@/components/Shared/json-ld";
+import { Analytics } from "@/components/Layout/Marketing/analytics";
 
-const onest = Onest({
+const body = Inter({
   subsets: ["latin"],
-  variable: "--font-onest",
+  variable: "--font-body",
+  display: "swap",
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-face",
   display: "swap",
 });
 
@@ -43,67 +48,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-      logo: `${site.url}/brand/logo-mark.png`,
-      image: `${site.url}/brand/logo-mark.png`,
-      description: site.description,
-      email: site.email,
-      telephone: site.phone.tel,
-      foundingDate: String(site.founded),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: site.location.street,
-        addressLocality: site.location.city,
-        addressRegion: site.location.region,
-        postalCode: site.location.postalCode,
-        addressCountry: "IN",
-      },
-      geo: { "@type": "GeoCoordinates", ...site.location.geo },
-      hasMap: site.location.mapsUrl,
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: site.hours.days,
-        opens: site.hours.opens,
-        closes: site.hours.closes,
-      },
-      areaServed: "Worldwide",
-      sameAs: [...Object.values(site.social), site.location.mapsUrl],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      url: site.url,
-      name: site.name,
-      description: site.description,
-      publisher: { "@id": `${site.url}/#organization` },
-      inLanguage: "en",
-    },
-  ],
+  themeColor: "#efefec",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${onest.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-ink text-white">
+    <html lang="en" className={`${body.variable} ${mono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
         <JsonLd data={organizationJsonLd} />
-        <SmoothScroll>
-          <Nav />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </SmoothScroll>
+        <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
       </body>
     </html>
