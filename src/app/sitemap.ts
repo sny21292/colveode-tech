@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
-import { services } from "@/content/services";
-import { projects } from "@/content/projects";
-import { posts } from "@/content/blog";
+import { site } from "@/data/site";
+import { services } from "@/data/services";
+import { projects } from "@/data/projects";
+import { posts } from "@/data/blog";
 import { isoDate } from "@/lib/seo";
 
 // Only blog posts carry a real date. Stamping other pages with the build time

@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { ContactValues } from "@/lib/domain/contact";
 
 /**
  * A single Supabase client, cached across hot-reloads and serverless
@@ -11,7 +12,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  */
 const g = globalThis as unknown as { __cloveodeSupabase?: SupabaseClient | null };
 
-export function getClient(): SupabaseClient | null {
+function getClient(): SupabaseClient | null {
   if (g.__cloveodeSupabase !== undefined) return g.__cloveodeSupabase;
 
   const url = process.env.SUPABASE_URL;
@@ -27,20 +28,12 @@ export function getClient(): SupabaseClient | null {
   return g.__cloveodeSupabase;
 }
 
-export type ContactSubmission = {
-  name: string;
-  email: string;
-  company: string;
-  budget: string;
-  message: string;
-};
-
 /**
  * Persist a contact enquiry. Best-effort: returns false (and logs) on any
  * failure so a database problem never blocks the visitor's submission.
  * Assumes the `contact_submissions` table exists (see db/schema.sql).
  */
-export async function saveContactSubmission(v: ContactSubmission): Promise<boolean> {
+export async function saveContactSubmission(v: ContactValues): Promise<boolean> {
   const supabase = getClient();
   if (!supabase) return false;
   try {

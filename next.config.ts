@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     return [
       // case study removed (the client’s site no longer exists)
       { source: "/work/habebe-lounge", destination: "/work", permanent: true },
+      // service URLs of the previous site
+      { source: "/services/blockchain", destination: "/services/blockchain-development", permanent: true },
+      { source: "/services/website-development", destination: "/services/web-development", permanent: true },
+      { source: "/services/custom-software", destination: "/services/custom-software-development", permanent: true },
     ];
   },
   async headers() {

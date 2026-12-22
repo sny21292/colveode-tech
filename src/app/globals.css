@@ -1,133 +1,311 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/* room to pin a full-screen scene; everything else gets the stacked layout */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 42rem));
+/* taller still: room to pin a long list (the services rows) */
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 46rem));
 
 @theme {
-  /* Brand */
-  --color-brand-pink: #ff0f6a;
-  --color-brand-orange: #ff7a4c;
-
-  /* Apple-style neutrals */
-  --color-ink: #000000;
-  --color-graphite: #1d1d1f;
-  --color-fog: #f5f5f7;
-  --color-mist: #e8e8ed;
-  --color-mute: #6e6e73;
-  --color-mute-dark: #a1a1a6;
-
-  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
-  --radius-3xl: 2.25rem;
-
-  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* the brand pink, tuned to stay legible on whichever ground is active */
+  --color-spot: var(--spot);
+  --font-mono: var(--font-mono-face), ui-monospace, "SF Mono", Menlo, monospace;
+  /* one corner everywhere: cards, panels, pictures, buttons and tags all use this radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.375rem;
+  --radius-4xl: 0.375rem;
+}
+
+/*
+ * A light site with one accent. The page is a warm light grey and cards are white.
+ * `on-tint` is a white panel with an accent glow in one corner, `on-ink` a black panel
+ * (the closing call, picture-led heroes), `on-lava` a panel filled with the accent.
+ * Any of the three on a <section> in <main> makes it an inset panel. `on-paper` is the page ground.
+ */
+:root {
+  /* the margin around a panel, and the panel’s corner */
+  --gutter: clamp(0.5rem, 0.9vw, 0.875rem);
+  --panel: 0.375rem;
+  --accent-solid: #ff4f5e;
+  /* kept as a gradient value so it can sit in background-image; it is one flat colour */
+  --lava: linear-gradient(var(--accent-solid), var(--accent-solid));
+}
+:root,
+.on-paper,
+.on-tint {
+  --background: #efefec;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e6e2;
+  --secondary-foreground: #0a0a0a;
+  --muted: #e6e6e2;
+  --muted-foreground: #68686d;
+  --accent: #e6e6e2;
+  --accent-foreground: #0a0a0a;
+  --destructive: #c4063b;
+  --border: #0a0a0a1f;
+  --input: #0a0a0a59;
+  --ring: #0a0a0a;
+  --spot: var(--accent-solid);
+}
+.on-tint {
+  --background: #ffffff;
+  --card: #f3f3f0;
+  --popover: #f3f3f0;
+}
+.on-ink {
+  --background: #0a0a0a;
+  --foreground: #f5f5f3;
+  --card: #171717;
+  --card-foreground: #f5f5f3;
+  --popover: #171717;
+  --popover-foreground: #f5f5f3;
+  --primary: #f5f5f3;
+  --primary-foreground: #0a0a0a;
+  --secondary: #242424;
+  --secondary-foreground: #f5f5f3;
+  --muted: #171717;
+  --muted-foreground: #9a9a9f;
+  --accent: #242424;
+  --accent-foreground: #f5f5f3;
+  --destructive: #ff6b81;
+  --border: #ffffff1f;
+  --input: #ffffff40;
+  --ring: #f5f5f3;
+  --spot: var(--accent-solid);
+}
+.on-lava {
+  --background: var(--accent-solid);
+  --foreground: #0a0a0a;
+  --card: #0a0a0a1f;
+  --card-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #0a0a0acc;
+  --border: #0a0a0a33;
+  --ring: #0a0a0a;
+  --spot: #0a0a0a;
+}
+.on-paper, .on-ink, .on-lava, .on-tint {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.on-tint {
+  background-image: radial-gradient(50% 70% at 100% 0%, #ff4f5e29, transparent 70%);
+}
+.on-ink {
+  background-image:
+    radial-gradient(55% 70% at 92% 0%, #ff4f5e3d, transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, #ff8a3d24, transparent 70%);
+}
+
+main { padding-inline: var(--gutter); }
+main section:is(.on-lava, .on-tint, .on-ink) {
+  border-radius: var(--panel);
+  overflow: clip;
+}
+
 @layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
   html {
-    scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
+    @apply font-sans;
   }
   body {
-    background: var(--color-ink);
-    color: #ffffff;
-    font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.47;
-    letter-spacing: -0.012em;
-    font-feature-settings: "ss01", "cv11";
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    font-weight: 500;
     text-rendering: optimizeLegibility;
+    @apply bg-background text-foreground;
   }
   ::selection {
-    background: var(--color-brand-pink);
-    color: #fff;
+    background: #ff4f5e;
+    color: #0a0a0a;
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand-pink);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 4px;
   }
   button, a { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
   img, video, canvas { display: block; max-width: 100%; }
 }
 
+/*
+ * Type: Manrope throughout (a geometric sans close to the logo’s lettering), bold for headings, medium for reading.
+ * Sizes match the reference: hero 62px, section headings 48px, body 16px.
+ */
 @utility text-display {
-  font-size: clamp(2.75rem, 7.6vw, 7rem);
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+  font-size: clamp(2.25rem, 4.4vw, 3.875rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+/* inner-page titles, which run to a full sentence */
+@utility text-page {
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
 }
 @utility text-headline {
-  font-size: clamp(2.125rem, 4.8vw, 2.5rem);
-  line-height: 1.02;
+  font-size: clamp(1.75rem, 3.3vw, 3rem);
+  line-height: 1.12;
   letter-spacing: -0.035em;
-  font-weight: 600;
+  font-weight: 700;
 }
 @utility text-title {
-  font-size: clamp(1.625rem, 2.8vw, 2rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 @utility text-lede {
-  font-size: clamp(1.25rem, 1.9vw, 1rem);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+/* long-form reading */
+@utility text-article {
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.7;
+  letter-spacing: -0.011em;
+  font-weight: 400;
 }
 @utility text-copy {
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  letter-spacing: -0.012em;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 @utility text-fine {
   font-size: 0.875rem;
-  line-height: 1.45;
-  letter-spacing: -0.006em;
+  line-height: 1.4;
+}
+/* index numbers, section labels, small facts */
+@utility text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+/* a word or two in the logo’s gradient; for very large type only */
+@utility text-lava {
+  background-image: var(--lava);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@utility bg-lava {
+  background-image: var(--lava);
+}
+/* a small rounded label */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 @utility wrap {
   width: 100%;
-  max-width: 82.5rem;
+  max-width: 88rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.25rem, 2.8vw, 2.5rem);
 }
-@utility wrap-narrow {
-  width: 100%;
-  max-width: 54rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+@utility section {
+  padding-block: clamp(3.5rem, 6vw, 6.5rem);
 }
-
-@utility brand-gradient {
-  background-image: linear-gradient(100deg, var(--color-brand-pink), var(--color-brand-orange));
+/* an endless row: two copies side by side, each sliding one full width */
+@utility marquee-track {
+  animation: marquee var(--marquee, 40s) linear infinite;
 }
-@utility brand-text {
-  background-image: linear-gradient(100deg, var(--color-brand-pink), var(--color-brand-orange));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* an entrance that plays without scripts, for text above the fold (it is in the first paint) */
+@utility rise {
+  animation: rise 1s var(--ease-soft) backwards;
 }
-
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+@keyframes rise {
+  from { opacity: 0; translate: 0 1.5rem; }
 }
-
-/* Marquee */
+/* a closing answer stays visible until it has finished closing */
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); visibility: visible; }
+  to { height: 0; visibility: visible; }
+}
+@keyframes typing {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+@keyframes drift {
+  50% { translate: 0 -0.5rem; }
+}
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-100%); }
 }
-@utility animate-marquee {
-  animation: marquee var(--marquee-duration, 60s) linear infinite;
+/* a link whose underline redraws itself on hover */
+@utility underlined {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.15em;
+  @media (hover: hover) {
+    &:hover, .group:hover & { animation: redraw 0.7s var(--ease-soft); }
+  }
 }
-@utility animate-marquee-reverse {
-  animation: marquee var(--marquee-duration, 60s) linear infinite reverse;
+@keyframes redraw {
+  0% { background-position: 100% 100%; background-size: 100% 1px; }
+  45% { background-position: 100% 100%; background-size: 0% 1px; }
+  46% { background-position: 0% 100%; background-size: 0% 1px; }
+  100% { background-position: 0% 100%; background-size: 100% 1px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-reverse { animation: none; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  /* Everything `motion` animates. CSS, not a JS branch: React keeps the server’s inline styles on hydration. */
+  .rise { animation: none !important; }
+  .motion-still { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 
 /* Lenis */
