@@ -10,4 +10,6 @@ export type Service = {
   body: string[];
   capabilities: string[];
   stack: string[];
+  /** social-share picture; defaults to /services/<slug>-hero.jpg */
+  image?: string;
 };

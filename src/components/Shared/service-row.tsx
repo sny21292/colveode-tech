@@ -9,6 +9,7 @@ export const PREVIEW: Record<string, string> = {
   "e-commerce-solutions": "/work/drt-home.jpg",
   "blockchain-development": "/work/creatiosoft-blockchain.jpg",
   "custom-software-development": "/work/100x-brokerage.png",
+  "ai-integration": "/work/ai-chat-assist.png",
   "seo-services": "/work/daiki-home.jpg",
   "software-integrations-consulting": "/work/turnoffroad-home.jpg",
 };

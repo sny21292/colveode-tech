@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.seoTitle,
     description: s.seoDescription,
     path: `/services/${slug}`,
-    image: `/services/${slug}-hero.jpg`,
+    image: s.image ?? `/services/${slug}-hero.jpg`,
   });
 }
 

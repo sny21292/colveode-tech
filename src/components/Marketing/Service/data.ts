@@ -31,6 +31,10 @@ export const BUILD_BLURB: Record<string, string> = {
   "Cloud-based applications": "Scalable, secure and high-performance applications for modern businesses.",
   "Automation of manual processes": "Save time and reduce errors with automation built around your workflow.",
   "Long-term support and iteration": "Ongoing support, updates and new features as your business grows.",
+  // ai integration
+  "Search and recommendations over your own content": "Help visitors find the right product or page by asking in their own words.",
+  "Integration with Shopify, WordPress and custom systems": "AI that lives inside the site or store you already run, not beside it.",
+  "Review steps, logging and cost monitoring": "A person signs off where it matters, and you can see what ran and what it cost.",
   // seo
   "Content strategy": "Content planned around real search intent, not guesswork.",
   "Local SEO": "Get found by nearby customers across Maps and local search.",

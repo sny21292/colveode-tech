@@ -98,6 +98,31 @@ export const services: Service[] = [
     stack: ["Node.js", "TypeScript", "Laravel", "Python", "PostgreSQL", "MongoDB", "Redis", "React", "AWS", "Docker", "Kubernetes"],
   },
   {
+    slug: "ai-integration",
+    title: "AI integration",
+    short: "AI features and automation built into the tools you already use.",
+    seoTitle: "AI Integration: Chatbots, Automation & LLM Features",
+    seoDescription:
+      "AI chatbots, content pipelines and workflow automation built into your website, store or internal tools, with human review where it matters.",
+    lead:
+      "We add AI where it saves real time: assistants that answer customers, pipelines that turn raw material into finished content, and automation that takes manual work off your team.",
+    body: [
+      "We start with the task, not the model. Most useful AI work is narrow: answering the same customer questions, drafting content from material you already have, or sorting and routing what comes in. We pick the one that pays back first.",
+      "We’ve built an AI concierge for a food and wine marketplace, a WordPress chatbot plugin, and a pipeline that turns install videos into written guides for an off-road parts retailer. Each one sits inside the site or store the business already runs.",
+      "AI output is checked before it matters. We add review steps, logging and clear fallbacks, so a wrong answer is caught by a person rather than a customer, and you can see what the system did and why.",
+    ],
+    capabilities: [
+      "AI chatbots and assistants for websites and stores",
+      "Content pipelines from video, documents and data",
+      "Workflow automation with AI steps",
+      "Search and recommendations over your own content",
+      "Integration with Shopify, WordPress and custom systems",
+      "Review steps, logging and cost monitoring",
+    ],
+    stack: ["Python", "Node.js", "TypeScript", "Shopify", "WordPress", "Zapier", "PostgreSQL"],
+    image: "/work/turnoffroad-mockup.png",
+  },
+  {
     slug: "seo-services",
     title: "SEO services",
     short: "SEO services that help the right customers find your business.",

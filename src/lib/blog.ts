@@ -33,6 +33,7 @@ const LINKS: { pattern: RegExp; href: string }[] = [
   { pattern: /\b(e-?commerce|online stores?|Shopify|WooCommerce)\b/i, href: "/services/e-commerce-solutions" },
   { pattern: /\b(blockchain|smart contracts?|dApps?)\b/i, href: "/services/blockchain-development" },
   { pattern: /\b(custom software|SaaS)\b/i, href: "/services/custom-software-development" },
+  { pattern: /\b(AI|artificial intelligence|machine learning|chatbots?)\b/, href: "/services/ai-integration" },
   { pattern: /\b(SEO|search engine optimi[sz]ation|Core Web Vitals)\b/i, href: "/services/seo-services" },
   { pattern: /\b(APIs?|integrations?)\b/i, href: "/services/software-integrations-consulting" },
   { pattern: /\b(case stud(?:y|ies)|portfolio)\b/i, href: "/work" },
