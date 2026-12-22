@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Marquee } from "@/components/Shared/marquee";
 import { Model } from "@/components/Shared/Model";
 import { Reveal } from "@/components/Shared/reveal";
 import { Button } from "@/components/ui/button";
@@ -13,9 +12,9 @@ export function Cta() {
       <Model
         name="mark"
         bleed={0.25}
-        className="absolute! -top-[14%] -right-[34vw] -z-10 w-[104vw] md:top-1/2 md:right-[3vw] md:w-[min(36vw,28rem)] md:-translate-y-1/2"
+        className="absolute! -top-3 -right-[5vw] -z-10 w-[36vw] md:top-1/2 md:right-[3vw] md:w-[min(36vw,28rem)] md:-translate-y-1/2"
       />
-      <div className="wrap flex min-h-[24rem] flex-col justify-between gap-16 py-6 md:min-h-[28rem] md:py-8">
+      <div className="wrap relative z-10 flex min-h-[24rem] flex-col justify-between gap-16 py-6 md:min-h-[28rem] md:py-8">
         <p className="chip self-start border-transparent bg-[#0a0a0a] text-white">
           <span aria-hidden className="size-2 rounded-full bg-[#4ade80]" />
           Available for new projects
@@ -36,14 +35,6 @@ export function Cta() {
           </div>
         </Reveal>
       </div>
-      <Marquee seconds={36} className="border-t py-3" >
-        {["Websites", "Online stores", "Blockchain", "Custom software", "SEO", "Integrations"].map((w) => (
-          <span key={w} className="flex items-center gap-6 pr-6 text-[0.875rem] font-semibold">
-            {w}
-            <span aria-hidden className="size-1.5 rounded-full bg-[#0a0a0a]" />
-          </span>
-        ))}
-      </Marquee>
     </section>
   );
 }

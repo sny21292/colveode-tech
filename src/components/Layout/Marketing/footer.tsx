@@ -32,13 +32,13 @@ const contact = "flex items-center justify-between gap-6 border-b py-4 text-[cla
 
 export function Footer() {
   return (
-    <footer className="on-ink m-(--gutter) mt-0 overflow-clip rounded-md">
+    <footer className="on-ink m-(--gutter) overflow-clip rounded-md">
       <div className="wrap py-10 md:py-14">
         <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link href="/" aria-label={`${site.name} home`} className="inline-flex items-center gap-3">
               <Image src="/brand/logo-mark-480.png" alt="" width={480} height={379} className="h-9 w-auto" />
-              <span className="text-[1.375rem] leading-none font-semibold tracking-[-0.04em]">{site.name}</span>
+              <span className="text-[1.375rem] leading-none font-semibold tracking-[-0.03em]">{site.name}</span>
             </Link>
             <p className="mt-6 max-w-[34ch] text-muted-foreground">
               Websites, online stores, blockchain systems and custom software, engineered in {site.location.city},{" "}
