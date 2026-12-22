@@ -28,7 +28,6 @@ export function Contact() {
         label="Contact us"
         title="Tell us what you’re building."
         lede="Start a web, e-commerce or software project. A few sentences is enough, and we’ll reply within one business day with questions or a plan."
-        shape="mark"
       >
         <ul className="flex flex-wrap gap-x-10 gap-y-5">
           {features.map((f) => (

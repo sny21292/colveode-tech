@@ -16,10 +16,11 @@ import { serviceJsonLd } from "@/lib/seo/json-ld";
 import { BUILD_BLURB, steps, values } from "./data";
 
 /** The chrome shape each service opens with. */
-const SHAPE = ["shape-2", "shape-1", "mark", "shape-3", "shape-1", "mark"];
 
 export function Service({ service: s }: { service: ServiceData }) {
   const others = services.filter((o) => o.slug !== s.slug).slice(0, 3);
+  // lower-case the first letter for mid-sentence use, but leave acronyms such as AI and SEO alone
+  const name = s.title.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
   const approach = s.capabilities.slice(0, 3).map((title, i) => ({ title, text: s.body[i] ?? "" }));
   // Show the capabilities the approach section doesn’t already cover, so the two don’t repeat.
   const buildCards = s.capabilities.length > 3 ? s.capabilities.slice(3) : s.capabilities.slice(0, 3);
@@ -28,10 +29,10 @@ export function Service({ service: s }: { service: ServiceData }) {
   return (
     <>
       <JsonLd data={serviceJsonLd(s)} />
-      <PageHero label={s.title} title={s.short} lede={s.lead} shape={SHAPE[services.indexOf(s) % SHAPE.length]}>
+      <PageHero label={s.title} title={s.short} lede={s.lead}>
         <Button asChild size="lg" className="h-auto min-h-14 py-3 whitespace-normal">
           <Link href="/contact">
-            Talk to us about {s.title.toLowerCase()} <ArrowRight />
+            Talk to us about {name} <ArrowRight />
           </Link>
         </Button>
       </PageHero>
@@ -41,7 +42,7 @@ export function Service({ service: s }: { service: ServiceData }) {
         <div className="wrap">
           <SectionHead label="What we build" title="Digital experiences designed to perform.">
             <p className="text-lede max-w-[46ch] text-muted-foreground">
-              We don’t just build {s.title.toLowerCase()} — we create fast, secure and scalable products that help you
+              We don’t just build {name} — we create fast, secure and scalable products that help you
               attract users, generate leads and grow your business.
             </p>
           </SectionHead>
@@ -60,7 +61,7 @@ export function Service({ service: s }: { service: ServiceData }) {
       <section className="on-tint section">
         <div className="wrap grid gap-x-8 gap-y-14 lg:grid-cols-12">
           <h2 className="text-headline text-balance lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            How we approach {s.title.toLowerCase()}
+            How we approach {name}
           </h2>
           <ol className="lg:col-span-6 lg:col-start-7">
             {approach.map((a, i) => (

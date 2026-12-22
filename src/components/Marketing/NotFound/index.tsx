@@ -7,7 +7,7 @@ export function NotFound() {
   return (
     <section className="on-tint relative isolate overflow-clip">
       <Model
-        name="shape-1"
+        name="mark"
         bleed={0.25}
         priority
         className="absolute! top-16 -right-[20vw] -z-10 w-[90vw] md:top-[4svh] md:-right-[4vw] md:w-[min(56vw,94svh)]"

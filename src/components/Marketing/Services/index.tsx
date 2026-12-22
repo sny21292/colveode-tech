@@ -24,7 +24,6 @@ export function Services() {
         label="Services"
         title="Everything a modern business needs to run online."
         lede="Web development, e-commerce, blockchain, custom software, SEO and integrations, all from one team."
-        shape="shape-3"
       >
         <Button asChild size="lg">
           <Link href="/contact">
