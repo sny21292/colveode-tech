@@ -13,7 +13,7 @@ import { site } from "@/data/site";
 
 const shots = featuredProjects.filter((p) => p.image).map((p) => p.image!);
 const rows = [shots.slice(0, 5), shots.slice(5, 10), shots.slice(10, 15)];
-const names = [...new Set(featuredProjects.map((p) => p.client))];
+const clients = featuredProjects;
 
 const mask = {
   maskImage: "url(/brand/logo-mark-480.png)",
@@ -95,7 +95,7 @@ function CodeGround() {
     <div
       ref={ref}
       aria-hidden
-      className="absolute inset-x-0 top-[34%] -z-10 hidden justify-between px-[clamp(1.25rem,2.8vw,2.5rem)] font-mono text-[0.8125rem] font-normal tracking-normal [mask-image:linear-gradient(to_right,black,transparent_34%,transparent_66%,black)] md:flex"
+      className="absolute inset-x-0 top-[34%] bottom-[22%] -z-10 hidden justify-between overflow-hidden px-[clamp(1.25rem,2.8vw,2.5rem)] font-mono text-[0.8125rem] font-normal tracking-normal [mask-image:linear-gradient(to_right,black,transparent_34%,transparent_66%,black)] md:flex"
     >
       {CODE.map((lines, c) => (
         <pre key={c} className={c ? "text-right" : ""}>
@@ -158,8 +158,8 @@ export function Hero() {
         </motion.h1>
       </motion.div>
 
-      <div className="flex flex-1 items-center justify-center py-8 md:py-10">
-        <motion.div style={{ scale }} className="motion-still relative w-[min(84vw,60svh)] md:w-[min(46vw,60svh)]">
+      <div className="flex flex-1 items-center justify-center py-6 md:py-6">
+        <motion.div style={{ scale }} className="motion-still relative w-[min(84vw,60svh)] md:w-[min(44vw,52svh)]">
           {/* a faint shadow in the logo’s colour, so the shape’s edge holds against the ground */}
           <div className="drop-shadow-[0_0.25rem_0.6rem_rgb(255_79_94/0.22)]">
           <motion.div
@@ -216,12 +216,20 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <div className="border-y bg-card" aria-label="Some of the companies we’ve built for">
-        <Marquee seconds={50} className="py-3.5">
-          {names.map((c) => (
-            <span key={c} className="flex items-center gap-6 pr-6 text-[0.875rem] font-semibold text-muted-foreground">
-              {c}
-              <span aria-hidden className="size-1.5 rounded-full bg-spot" />
+      {/* who we’ve built for: a fixed label, then each client as a numbered cell (text only: the pictures are in the logo above) */}
+      <div className="flex items-stretch border-y bg-card" aria-label="Some of the companies we’ve built for">
+        <p className="z-10 flex shrink-0 flex-col justify-center bg-foreground px-4 py-3 text-background md:px-6">
+          <span className="text-[1.375rem] leading-none font-semibold tracking-[-0.03em]">{site.figures.clients}</span>
+          <span className="text-mono mt-1 opacity-70">clients since {site.founded}</span>
+        </p>
+        <Marquee seconds={70} className="min-w-0 flex-1 [mask-image:linear-gradient(to_right,transparent,black_4rem,black_calc(100%-6rem),transparent)]">
+          {clients.map((c, i) => (
+            <span key={c.slug} className="flex h-full items-center gap-4 border-r py-3 pr-7 pl-5 whitespace-nowrap">
+              <span className="text-mono text-spot">{String(i + 1).padStart(2, "0")}</span>
+              <span>
+                <span className="block text-[0.9375rem] leading-tight font-bold tracking-[-0.02em]">{c.client}</span>
+                <span className="text-mono block text-muted-foreground">{c.category}</span>
+              </span>
             </span>
           ))}
         </Marquee>

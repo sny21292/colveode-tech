@@ -19,7 +19,7 @@ export function Marquee({
         <div
           key={i}
           aria-hidden={i === 1}
-          className="marquee-track flex shrink-0 items-center"
+          className="marquee-track flex min-w-full shrink-0 items-center justify-around"
           style={{ "--marquee": `${seconds}s`, animationDirection: reverse ? "reverse" : undefined } as React.CSSProperties}
         >
           {children}
