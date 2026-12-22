@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { organizationJsonLd } from "@/lib/seo/json-ld";
@@ -7,7 +7,7 @@ import { SmoothScroll } from "@/components/Layout/Marketing/smooth-scroll";
 import { JsonLd } from "@/components/Shared/json-ld";
 import { Analytics } from "@/components/Layout/Marketing/analytics";
 
-const body = Inter({
+const body = Manrope({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",

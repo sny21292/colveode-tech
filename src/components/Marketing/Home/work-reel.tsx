@@ -135,7 +135,7 @@ function Facts({ project: p }: { project: Project }) {
   return (
     <>
       <p className="chip">{p.category}</p>
-      <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.045em] text-balance">{p.client}</h3>
+      <h3 className="mt-4 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">{p.client}</h3>
       <p className="mt-3 max-w-[36ch] text-muted-foreground">{p.summary}</p>
       <div className="mt-6 flex flex-wrap gap-2">
         <Button asChild>

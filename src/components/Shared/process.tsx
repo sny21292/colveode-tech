@@ -76,7 +76,7 @@ export function Process({ detailed = false }: { detailed?: boolean }) {
                   <span
                     aria-hidden
                     className={cn(
-                      "pointer-events-none absolute top-4 left-4 origin-top-left text-[clamp(4.5rem,7vw,6.5rem)] leading-none font-semibold tracking-[-0.06em] transition-transform duration-600 ease-soft motion-reduce:transition-none",
+                      "pointer-events-none absolute top-4 left-4 origin-top-left text-[clamp(4.5rem,7vw,6.5rem)] leading-none font-semibold tracking-[-0.045em] transition-transform duration-600 ease-soft motion-reduce:transition-none",
                       on ? "scale-100" : "scale-[0.42]",
                     )}
                   >
@@ -140,7 +140,7 @@ export function Process({ detailed = false }: { detailed?: boolean }) {
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} amount={0.2} className="overflow-hidden bg-card p-5">
               <div className="flex items-start justify-between">
-                <span aria-hidden className="text-[3.5rem] leading-none font-semibold tracking-[-0.06em]">
+                <span aria-hidden className="text-[3.5rem] leading-none font-semibold tracking-[-0.045em]">
                   0{i + 1}
                 </span>
                 <span className="relative block size-28">

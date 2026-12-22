@@ -34,7 +34,7 @@ export function Figures() {
           {stats.map((st, i) => (
             <Reveal key={st.label} amount={0.3} delay={i * 0.08} className="flex flex-col rounded-2xl bg-card p-5 md:p-6">
               <dt className="text-[0.75rem] font-semibold text-muted-foreground">{st.label}</dt>
-              <dd className="mt-8 text-[clamp(3rem,5vw,4.5rem)] leading-none font-semibold tracking-[-0.06em]">
+              <dd className="mt-8 text-[clamp(3rem,5vw,4.5rem)] leading-none font-semibold tracking-[-0.045em]">
                 <CountUp value={st.value} suffix={st.suffix} />
               </dd>
               <dd className="mt-3 max-w-[30ch] text-muted-foreground">{st.text}</dd>
