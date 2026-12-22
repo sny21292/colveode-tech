@@ -6,12 +6,14 @@ import { ArrowRight, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { ContactState } from "@/lib/domain/contact";
 import { sendEnquiry } from "./actions";
 import { site } from "@/data/site";
 import { trackEvent } from "@/lib/analytics";
+
+const BUDGETS = ["Under $5k", "$5k to $15k", "$15k to $50k", "$50k+"];
 
 const initial: ContactState = { status: "idle" };
 
@@ -56,13 +58,18 @@ export function ContactForm() {
           <TextField label="Company (optional)" name="company" defaultValue={v?.company} autoComplete="organization" placeholder="Your company" />
           <Field>
             <FieldLabel htmlFor="budget">Budget (optional)</FieldLabel>
-            <NativeSelect id="budget" name="budget" defaultValue={v?.budget ?? ""} className="w-full">
-              <NativeSelectOption value="">Select budget range</NativeSelectOption>
-              <NativeSelectOption>Under $5k</NativeSelectOption>
-              <NativeSelectOption>$5k to $15k</NativeSelectOption>
-              <NativeSelectOption>$15k to $50k</NativeSelectOption>
-              <NativeSelectOption>$50k+</NativeSelectOption>
-            </NativeSelect>
+            <Select name="budget" defaultValue={v?.budget || undefined}>
+              <SelectTrigger id="budget" className="h-13! w-full px-4 text-base">
+                <SelectValue placeholder="Select budget range" />
+              </SelectTrigger>
+              <SelectContent position="popper" sideOffset={6} className="w-(--radix-select-trigger-width) p-1">
+                {BUDGETS.map((b) => (
+                  <SelectItem key={b} value={b} className="px-3 py-2.5 text-base">
+                    {b}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </Field>
         </div>
         <Field data-invalid={!!state.errors?.message}>
