@@ -196,7 +196,7 @@ export function Hero() {
             <span className="text-muted-foreground">From Mandi, India, for clients everywhere.</span>
           </p>
         </div>
-        <div className="rise flex flex-wrap gap-2 [animation-delay:0.25s]">
+        <div className="rise grid w-full grid-cols-2 gap-2 [animation-delay:0.25s] sm:flex sm:w-auto">
           <Button asChild size="lg">
             <Link href="/contact">
               Start a project <ArrowUpRight />

@@ -15,20 +15,30 @@ const TALL = "(min-width: 64rem) and (min-height: 46rem)";
 
 /**
  * The services as rows, one open at a time, opened in turn by scrolling. On screens tall
- * enough to hold the whole list the section pins while that happens. On shorter or
- * narrower screens it scrolls normally and the open row follows the reader down the
- * list. A click jumps to that row either way.
+ * enough to hold the whole list the section pins while that happens. On shorter wide
+ * screens it scrolls normally and the open row follows the reader down the list; a
+ * click jumps to that row either way. On phones scrolling opens nothing: a tap opens
+ * or closes a row, and the open row shows only its summary.
  */
 export function ServicesPanel() {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
+  const [wide, setWide] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia(TALL);
-    const sync = () => setPinned(mq.matches);
+    const tall = window.matchMedia(TALL);
+    const lg = window.matchMedia("(min-width: 64rem)");
+    const sync = () => {
+      setPinned(tall.matches);
+      setWide(lg.matches);
+    };
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    tall.addEventListener("change", sync);
+    lg.addEventListener("change", sync);
+    return () => {
+      tall.removeEventListener("change", sync);
+      lg.removeEventListener("change", sync);
+    };
   }, []);
 
   // pinned: the whole stretch the section stays stuck for. Not pinned: while the list crosses the middle of the screen.
@@ -36,11 +46,12 @@ export function ServicesPanel() {
   const passing = useScroll({ target: ref, offset: ["start 0.45", "end 0.8"] }).scrollYProgress;
   const step = (v: number) => setActive(Math.max(0, Math.min(services.length - 1, Math.floor(v * services.length))));
   useMotionValueEvent(stuck, "change", (v) => pinned && step(v));
-  useMotionValueEvent(passing, "change", (v) => !pinned && step(v));
+  useMotionValueEvent(passing, "change", (v) => wide && !pinned && step(v));
 
   const pick = (i: number) => {
     const el = ref.current;
     if (!el) return;
+    if (!wide) return setActive(i === active ? -1 : i);
     setActive(i);
     // scroll to the middle of that row’s share of the stretch, using the same start and end as the progress above
     const top = el.getBoundingClientRect().top + window.scrollY;
@@ -103,7 +114,7 @@ export function ServicesPanel() {
                           </Link>
                         </Button>
                       </div>
-                      <ul className="grid content-start gap-x-6 text-[0.9375rem] sm:grid-cols-2 lg:col-span-5">
+                      <ul className="hidden content-start gap-x-6 text-[0.9375rem] lg:col-span-5 lg:grid lg:grid-cols-2">
                         {s.capabilities.map((c) => (
                           <li key={c} className="flex items-baseline gap-2.5 border-t py-2 tall:py-1.5">
                             <span aria-hidden className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-spot" />
@@ -111,7 +122,7 @@ export function ServicesPanel() {
                           </li>
                         ))}
                       </ul>
-                      <div className="lg:col-span-3">
+                      <div className="hidden lg:col-span-3 lg:block">
                         <p className="mb-3 text-[0.75rem] font-semibold text-muted-foreground">Built with</p>
                         <TechList tech={s.stack.slice(0, 4)} />
                       </div>
